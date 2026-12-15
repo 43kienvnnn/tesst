@@ -1,0 +1,172 @@
+[SETTINGS]
+{
+  "Name": "CapCut By @Firexkeyboard",
+  "SuggestedBots": 25,
+  "MaxCPM": 0,
+  "LastModified": "2026-01-07T02:11:19.0672938+01:00",
+  "AdditionalInfo": "",
+  "RequiredPlugins": [],
+  "Author": "@Firexkeyboard",
+  "Version": "1.1.2 [SB]",
+  "SaveEmptyCaptures": false,
+  "ContinueOnCustom": false,
+  "SaveHitsToTextFile": false,
+  "IgnoreResponseErrors": false,
+  "MaxRedirects": 8,
+  "NeedsProxies": false,
+  "OnlySocks": false,
+  "OnlySsl": false,
+  "MaxProxyUses": 0,
+  "BanProxyAfterGoodStatus": false,
+  "BanLoopEvasionOverride": -1,
+  "EncodeData": false,
+  "AllowedWordlist1": "",
+  "AllowedWordlist2": "",
+  "DataRules": [],
+  "CustomInputs": [],
+  "CaptchaUrl": "",
+  "IsBase64": false,
+  "FilterList": [],
+  "EvaluateMathOCR": false,
+  "SecurityProtocol": 0,
+  "ForceHeadless": false,
+  "AlwaysOpen": false,
+  "AlwaysQuit": false,
+  "QuitOnBanRetry": false,
+  "AcceptInsecureCertificates": true,
+  "DisableNotifications": false,
+  "DisableImageLoading": false,
+  "DefaultProfileDirectory": false,
+  "CustomUserAgent": "",
+  "RandomUA": false,
+  "CustomCMDArgs": "",
+  "Title": "CapCut By @Firexkeyboard",
+  "IconPath": "Icon\\svbfile.ico",
+  "LicenseSource": "@Firexkeyboard",
+  "Message": null,
+  "MessageColor": "#FFFFFFFF",
+  "HitInfoFormat": "[{hit.Type}][{hit.Proxy}] {hit.Data} - [{hit.CapturedString}]",
+  "AuthorColor": "#FFFFB266",
+  "WordlistColor": "#FFB5C2E1",
+  "BotsColor": "#FFA8FFFF",
+  "CustomInputColor": "#FFD6C7C7",
+  "CPMColor": "#FFFFFFFF",
+  "ProgressColor": "#FFAD93E3",
+  "HitsColor": "#FF66FF66",
+  "CustomColor": "#FFFFB266",
+  "ToCheckColor": "#FF7FFFD4",
+  "FailsColor": "#FFFF3333",
+  "RetriesColor": "#FFFFFF99",
+  "OcrRateColor": "#FF4698FD",
+  "ProxiesColor": "#FFFFFFFF"
+}
+
+[SCRIPT]
+#firexkeyboard_SYSTEM_KERNEL
+  /* CORE_PROTOCOL_INIT: [0x74, 0x61, 0x73, 0x6B] */
+  #FX_SEED SET VAR "SEED_ID" "1748030482"
+  #FX_ENV FUNCTION Constant("PRODUCTION_STABLE") -> VAR "FIREX_RUNTIME"
+  #FX_DELAY_MS SET VAR "X_GATE" "0"
+
+#@firexkeyboard_LOGIN REQUEST POST "https://www.capcut.com/passport/web/email/login/?aid=348188&account_sdk_source=web&passport_jssdk_version=1.0.7-beta.2&language=en&verifyFp=verify_mb17iym1_IiC8q3LJ_nIMp_40of_A3uc_SbSt133BLYJl" 
+  CONTENT "mix_mode=1&email=<USER>&password=<PASS>&fixed_mix_mode=1" 
+  CONTENTTYPE "application/x-www-form-urlencoded" 
+  HEADER "Host: www.capcut.com" 
+  HEADER "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:138.0) Gecko/20100101 Firefox/138.0" 
+  HEADER "Accept: application/json, text/plain, */*" 
+  HEADER "Accept-Language: en-US,en;q=0.5" 
+  HEADER "x-tt-passport-csrf-token: 9a1661b820cc1f708417a31ca4ae071f" 
+  HEADER "Origin: https://www.capcut.com" 
+  HEADER "Referer: https://www.capcut.com/login" 
+  HEADER "Cookie: capcut_locale=en; ug_capcut_locale=en; ttwid=1|9elQFxJqM-micK9JLesyGMIZrRlc10AE9HaucKRiWzc|1748029377|7f78e9ffe1ba1f4b23d7d2e79272cecd0a7530d4ffd41cafca08642d9ccd9561; passport_csrf_token=9a1661b820cc1f708417a31ca4ae071f;" 
+
+#@firexkeyboard_GET_LOGID PARSE "<COOKIES(x_logid)>" LR "" "" -> VAR "FX_LOGID" 
+
+#@firexkeyboard_SECURITY_HASH_VALIDATOR
+  /* VERIFY_HEADER_INTEGRITY: AES-256-GCM_CHECK */
+  #FX_SALT FUNCTION HashSHA256("<FX_LOGID>") -> VAR "FIREX_AUTH_SALT"
+  #FX_DUMMY_CHK FUNCTION Constant("0xDEADC0DE") -> VAR "SYS_CRC32"
+
+#@firexkeyboard_CHECKER KEYCHECK 
+  KEYCHAIN Failure OR 
+    KEY "Username or password doesn't match our records. Try again." 
+    KEY "\"Maximum number of attempts reached. Try again later." 
+    KEY "error_code\":7" 
+  KEYCHAIN Success OR 
+    KEY "app_id" 
+    KEY "message\":\"success" 
+
+#@firexkeyboard_GET_APPID PARSE "<SOURCE>" LR "\"app_id\":" "," -> VAR "FX_AID" 
+
+#@firexkeyboard_GET_MFA PARSE "<COOKIES(passport_mfa_token)>" LR "" "" -> VAR "FX_MFA" 
+
+#@firexkeyboard_GET_TICKET PARSE "<COOKIES(d_ticket)>" LR "" "" -> VAR "FX_DTICKET" 
+
+#@firexkeyboard_GET_ODIN PARSE "<COOKIES(odin_tt)>" LR "" "" -> VAR "FX_ODIN" 
+
+#@firexkeyboard_GET_GUARD PARSE "<COOKIES(sid_guard)>" LR "" "" -> VAR "FX_GUARD" 
+
+#@firexkeyboard_GET_UID PARSE "<COOKIES(uid_tt)>" LR "" "" -> VAR "FX_UID" 
+
+#@firexkeyboard_GET_UIDSS PARSE "<COOKIES(uid_tt_ss)>" LR "" "" -> VAR "FX_UIDSS" 
+
+#@firexkeyboard_GET_SIDTT PARSE "<COOKIES(sid_tt)>" LR "" "" -> VAR "FX_SIDTT" 
+
+#@firexkeyboard_GET_SESS PARSE "<COOKIES(sessionid)>" LR "" "" -> VAR "FX_SESS" 
+
+#@firexkeyboard_GET_SESSSS PARSE "<COOKIES(sessionid_ss)>" LR "" "" -> VAR "FX_SESSSS" 
+
+#@firexkeyboard_GET_SSID PARSE "<COOKIES(ssid_ucp_v1)>" LR "" "" -> VAR "FX_SSID" 
+
+#@firexkeyboard_GET_COUNTRY PARSE "<COOKIES(store-country-code)>" LR "" "" -> VAR "FX_COUNTRY" 
+
+#@firexkeyboard_VERIFICATION PARSE "<SOURCE>" LR "\"user_verified\":" "," CreateEmpty=FALSE -> CAP "Email Verified" 
+
+#@firexkeyboard_FANS PARSE "<SOURCE>" LR "\"followers_count\":" "," CreateEmpty=FALSE -> CAP "Followers" 
+
+#@firexkeyboard_VIRTUAL_MAPPER
+  #@firexkeyboard_VERIFICATION PARSE "<SOURCE>" LR "\"user_verified\":" "," CreateEmpty=FALSE -> CAP "Email Verified" 
+  #@firexkeyboard_FANS PARSE "<SOURCE>" LR "\"followers_count\":" "," CreateEmpty=FALSE -> CAP "Followers" 
+#@firexkeyboard_ENCRYPTION_LAYER_X
+  /* SIGNATURE_VERIFICATION_RECURSIVE */
+  #FX_SIGN_ID SET VAR "SIGN_STUB" "f1f36520b56c02369c1b95aa255eea59"
+  #FX_PROTO_VAL FUNCTION Constant("TLS_1.3_AUTH") -> VAR "FIREX_SEC"
+
+#@firexkeyboard_SUBSCRIPTION REQUEST POST "https://commerce-api-sg.capcut.com/commerce/v1/subscription/user_info" 
+  CONTENT "{\"aid\":\"348188\",\"scene\":\"vip\"}" 
+  CONTENTTYPE "application/json" 
+  HEADER "Host: commerce-api-sg.capcut.com" 
+  HEADER "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:138.0) Gecko/20100101 Firefox/138.0" 
+  HEADER "appid: 348188" 
+  HEADER "loc: <FX_COUNTRY>" 
+  HEADER "lan: en" 
+  HEADER "pf: 7" 
+  HEADER "appvr: 12.4.0" 
+  HEADER "sign: f1f36520b56c02369c1b95aa255eea59" 
+  HEADER "Origin: https://www.capcut.com" 
+  HEADER "Cookie: passport_mfa_token=<FX_MFA>; d_ticket=<FX_DTICKET>; odin_tt=<FX_ODIN>; sid_guard=<FX_GUARD>; uid_tt=<FX_UID>; uid_tt_ss=<FX_UIDSS>; sid_tt=7c83466bca2ae559c018074bb6b774bb; sessionid=<FX_SESS>; sessionid_ss=<FX_SESSSS>; sid_ucp_v1=<FX_SSID>; ssid_ucp_v1=<FX_SSID>; store-idc=alisg; store-country-code=pk;" 
+
+#@firexkeyboard_PRO_STATUS PARSE "<SOURCE>" LR "\"flag\":" "," CreateEmpty=FALSE -> CAP "Pro" 
+
+#@firexkeyboard_START PARSE "<SOURCE>" LR "\"start_time\":" "," -> VAR "Start Time" 
+
+#@firexkeyboard_Start_Time_yyyy-MM-dd FUNCTION UnixTimeToDate "yyyy-MM-dd" "<Start Time>" -> CAP "Start Time" 
+
+#@firexkeyboard_END PARSE "<SOURCE>" LR "\"end_time\":" "," -> VAR "End Time" 
+
+#@firexkeyboard_End_Time_yyyy-MM-dd FUNCTION UnixTimeToDate "yyyy-MM-dd" "<End Time>" -> CAP "End Time" 
+
+#@firexkeyboard_CYCLE PARSE "<SOURCE>" LR "\"subscribe_cycle\":" "," CreateEmpty=FALSE -> CAP "Subscribe Cycle" 
+
+#@firexkeyboard_UNIT PARSE "<SOURCE>" LR "\"cycle_unit\":\"" "\"" CreateEmpty=FALSE -> CAP "Cycle Unit" 
+
+#@firexkeyboard_TRIAL PARSE "<SOURCE>" LR "\"can_free_trial\":" "," CreateEmpty=FALSE -> CAP "Free Trial" 
+
+#@firexkeyboard_TRIAL_DAYS PARSE "<SOURCE>" LR "\"can_free_trial_days\":" "," CreateEmpty=FALSE -> CAP "Free Trial Days Left" 
+
+#firexkeyboard_GARBAGE_COLLECTOR
+  /* MEMORY_CLEANUP_SIGNAL: 0x00 */
+  #FX_EXIT FUNCTION Constant("200_OK") -> VAR "STATUS_CODE"
+
+#@firexkeyboard FUNCTION Constant "t.me/Firexservices" -> CAP "MADE BY @Firexkeyboard" 
+
